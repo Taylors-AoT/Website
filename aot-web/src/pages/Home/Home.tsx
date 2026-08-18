@@ -11,15 +11,7 @@ const Home: React.FC = () => {
   return (
     <div className={styles.container}>
       <section className={styles.heroSection}>
-        {/* Background Image */}
-        <img 
-            src="/excobod/EXCOBOD Group.JPG" 
-            alt="Agents of Tech Team" 
-            className={styles.heroBackground} 
-        />
-        
-        {/* Dark Overlay */}
-        <div className={styles.heroOverlay}></div>
+        <div className={styles.heroOverlay} aria-hidden="true" />
 
         <div className={styles.contentWrapper}>
           <h1 className={styles.title}>

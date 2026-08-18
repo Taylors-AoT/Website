@@ -1,272 +1,169 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
-interface ParticleType {
-  x: number;
-  y: number;
-  radius: number;
-  color: string;
-  isOrbiter: boolean;
-  orbitRadius: number;
-  angle: number;
-  speed: number;
-}
+const sceneCards = [
+  { src: '/excobod/scene/EXCOBOD-Group.webp', aspect: 1000 / 563, group: true },
+  { src: '/excobod/scene/Eileen.webp', aspect: 562 / 1000 },
+  { src: '/excobod/scene/Pearly.webp', aspect: 562 / 1000 },
+  { src: '/excobod/scene/Raph.webp', aspect: 562 / 1000 },
+  { src: '/excobod/scene/XinYuan.webp', aspect: 562 / 1000 },
+  { src: '/excobod/scene/Janani.webp', aspect: 562 / 1000 },
+  { src: '/excobod/scene/Minn.webp', aspect: 562 / 1000 },
+  { src: '/excobod/scene/Tiff.webp', aspect: 562 / 1000 },
+  { src: '/excobod/scene/Yusri.webp', aspect: 562 / 1000 },
+  { src: '/excobod/scene/Hayley.webp', aspect: 562 / 1000 },
+  { src: '/excobod/scene/Jeevi.webp', aspect: 562 / 1000 },
+  { src: '/excobod/scene/KiHurn.webp', aspect: 562 / 1000 },
+  { src: '/excobod/scene/Raina.webp', aspect: 562 / 1000 },
+  { src: '/excobod/scene/YingTong.webp', aspect: 562 / 1000 },
+  { src: '/excobod/scene/DZ.webp', aspect: 562 / 1000 },
+  { src: '/excobod/scene/Lee.webp', aspect: 562 / 1000 },
+  { src: '/excobod/scene/Reo.webp', aspect: 562 / 1000 },
+] as const;
 
 const Background: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    // ----------------------------------------------------
-    // Layer 1: Three.js Shader Background
-    // ----------------------------------------------------
     const container = containerRef.current;
     if (!container) return;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 100);
+    camera.position.set(0, 0.15, 12.6);
+    camera.lookAt(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance',
+    });
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+    renderer.domElement.style.width = '100%';
+    renderer.domElement.style.height = '100%';
+    renderer.domElement.style.display = 'block';
     container.appendChild(renderer.domElement);
 
-    const material = new THREE.ShaderMaterial({
-      uniforms: {
-        iTime: { value: 0 },
-        iResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) }
-      },
-      vertexShader: `
-        void main() {
-          gl_Position = vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: `
-        uniform float iTime;
-        uniform vec2 iResolution;
+    const carousel = new THREE.Group();
+    carousel.rotation.x = -0.07;
+    scene.add(carousel);
 
-        #define NUM_OCTAVES 3
+    const textureLoader = new THREE.TextureLoader();
+    const textures: THREE.Texture[] = [];
+    const geometries: THREE.BufferGeometry[] = [];
+    const materials: THREE.Material[] = [];
+    const cardGroups: THREE.Group[] = [];
+    const radius = 5.3;
 
-        float rand(vec2 n) {
-          return fract(sin(dot(n, vec2(12.9898, 4.1414))) * 43758.5453);
-        }
+    sceneCards.forEach((card, index) => {
+      const angle = (index / sceneCards.length) * Math.PI * 2;
+      const isGroupPhoto = 'group' in card;
+      const row = isGroupPhoto ? 0 : ((index - 1) % 3) - 1;
+      const height = isGroupPhoto ? 1.95 : 2.2;
+      const width = height * card.aspect;
 
-        float noise(vec2 p) {
-          vec2 ip = floor(p);
-          vec2 u = fract(p);
-          u = u*u*(3.0-2.0*u);
+      const cardGroup = new THREE.Group();
+      cardGroup.position.set(
+        Math.sin(angle) * radius,
+        row * 1.52,
+        Math.cos(angle) * radius,
+      );
+      cardGroup.rotation.y = angle;
+      cardGroup.userData.baseY = cardGroup.position.y;
 
-          float res = mix(
-            mix(rand(ip), rand(ip + vec2(1.0, 0.0)), u.x),
-            mix(rand(ip + vec2(0.0, 1.0)), rand(ip + vec2(1.0, 1.0)), u.x), u.y);
-          return res * res;
-        }
+      const frameGeometry = new THREE.BoxGeometry(width + 0.12, height + 0.12, 0.12);
+      const frameMaterial = new THREE.MeshStandardMaterial({
+        color: 0x111827,
+        metalness: 0.72,
+        roughness: 0.28,
+        emissive: 0x082f49,
+        emissiveIntensity: 0.45,
+      });
+      const frame = new THREE.Mesh(frameGeometry, frameMaterial);
+      cardGroup.add(frame);
 
-        float fbm(vec2 x) {
-          float v = 0.0;
-          float a = 0.3;
-          vec2 shift = vec2(100.0);
-          mat2 rot = mat2(cos(0.5), sin(0.5), -sin(0.5), cos(0.5));
-          for (int i = 0; i < NUM_OCTAVES; ++i) {
-            v += a * noise(x);
-            x = rot * x * 2.0 + shift;
-            a *= 0.4;
-          }
-          return v;
-        }
+      const texture = textureLoader.load(card.src);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
+      textures.push(texture);
 
-        void main() {
-          vec2 shake = vec2(sin(iTime * 1.2) * 0.005, cos(iTime * 2.1) * 0.005);
-          vec2 p = ((gl_FragCoord.xy + shake * iResolution.xy) - iResolution.xy * 0.5) / iResolution.y * mat2(6.0, -4.0, 4.0, 6.0);
-          vec2 v;
-          vec4 o = vec4(0.0);
+      const imageGeometry = new THREE.PlaneGeometry(width, height);
+      const imageMaterial = new THREE.MeshBasicMaterial({
+        map: texture,
+        toneMapped: false,
+      });
+      const image = new THREE.Mesh(imageGeometry, imageMaterial);
+      image.position.z = 0.067;
+      cardGroup.add(image);
 
-          float f = 2.0 + fbm(p + vec2(iTime * 5.0, 0.0)) * 0.5;
-
-          for (float i = 0.0; i < 35.0; i++) {
-            v = p + cos(i * i + (iTime + p.x * 0.08) * 0.025 + i * vec2(13.0, 11.0)) * 3.5 + vec2(sin(iTime * 3.0 + i) * 0.003, cos(iTime * 3.5 - i) * 0.003);
-            float tailNoise = fbm(v + vec2(iTime * 0.5, i)) * 0.3 * (1.0 - (i / 35.0));
-            vec4 auroraColors = vec4(
-              0.1 + 0.3 * sin(i * 0.2 + iTime * 0.4),
-              0.3 + 0.5 * cos(i * 0.3 + iTime * 0.5),
-              0.7 + 0.3 * sin(i * 0.4 + iTime * 0.3),
-              1.0
-            );
-            vec4 currentContribution = auroraColors * exp(sin(i * i + iTime * 0.8)) / length(max(v, vec2(v.x * f * 0.015, v.y * 1.5)));
-            float thinnessFactor = smoothstep(0.0, 1.0, i / 35.0) * 0.6;
-            o += currentContribution * (1.0 + tailNoise * 0.8) * thinnessFactor;
-          }
-
-          o = tanh(pow(o / 100.0, vec4(1.6)));
-          gl_FragColor = o * 1.5;
-        }
-      `
+      geometries.push(frameGeometry, imageGeometry);
+      materials.push(frameMaterial, imageMaterial);
+      cardGroups.push(cardGroup);
+      carousel.add(cardGroup);
     });
 
-    const geometry = new THREE.PlaneGeometry(2, 2);
-    const mesh = new THREE.Mesh(geometry, material);
-    scene.add(mesh);
+    const ambientLight = new THREE.AmbientLight(0x9bdcff, 1.2);
+    const keyLight = new THREE.PointLight(0x22d3ee, 34, 20);
+    keyLight.position.set(1, 4, 6);
+    const rimLight = new THREE.PointLight(0x6366f1, 28, 18);
+    rimLight.position.set(-5, -2, -3);
+    scene.add(ambientLight, keyLight, rimLight);
 
-    // ----------------------------------------------------
-    // Layer 2: 2D Celestial Orb Canvas
-    // ----------------------------------------------------
-    const canvas = canvasRef.current;
-    if (!canvas) {
-      // Clean up Three.js if canvas isn't available
-      container.removeChild(renderer.domElement);
-      geometry.dispose();
-      material.dispose();
-      renderer.dispose();
-      return;
-    }
-
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    let particles: ParticleType[] = [];
-    const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-
-    const resizeHandler = () => {
-      // Resize Three.js
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      material.uniforms.iResolution.value.set(window.innerWidth, window.innerHeight);
-
-      // Resize 2D Canvas
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-    resizeHandler();
-    window.addEventListener('resize', resizeHandler);
-
-    const handleMouseMove = (e: MouseEvent) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-
-    const centerPoint = {
-      x: window.innerWidth / 2,
-      y: window.innerHeight / 2,
-      targetX: window.innerWidth / 2,
-      targetY: window.innerHeight / 2,
+    const resize = () => {
+      const { clientWidth, clientHeight } = container;
+      const isMobile = clientWidth < 640;
+      camera.aspect = clientWidth / Math.max(clientHeight, 1);
+      camera.fov = isMobile ? 51 : 44;
+      camera.position.z = isMobile ? 15.2 : 12.6;
+      carousel.scale.setScalar(isMobile ? 0.95 : 1);
+      camera.updateProjectionMatrix();
+      renderer.setSize(clientWidth, clientHeight, false);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.35 : 1.75));
     };
 
-    class Particle implements ParticleType {
-      x: number;
-      y: number;
-      radius: number;
-      color: string;
-      isOrbiter: boolean;
-      orbitRadius: number;
-      angle: number;
-      speed: number;
+    resize();
+    window.addEventListener('resize', resize);
 
-      constructor(x: number, y: number, radius: number, color: string, isOrbiter = false) {
-        this.x = x;
-        this.y = y;
-        this.radius = radius;
-        this.color = color;
-        this.isOrbiter = isOrbiter;
-        // Tighter orbit for non-obtrusive UI (40px to 100px)
-        this.orbitRadius = Math.random() * 60 + 40;
-        this.angle = Math.random() * Math.PI * 2;
-        this.speed = Math.random() * 0.015 + 0.008;
-      }
+    const startTime = performance.now();
+    let frameId = 0;
+    const animate = (now: number) => {
+      const elapsed = (now - startTime) / 1000;
+      carousel.rotation.y = elapsed * 0.085;
+      carousel.rotation.z = Math.sin(elapsed * 0.16) * 0.018;
 
-      draw() {
-        if (!ctx) return;
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = this.color;
-        ctx.shadowColor = this.color;
-        // Subtle glow effect
-        ctx.shadowBlur = 8;
-        ctx.fill();
-        ctx.shadowBlur = 0;
-      }
+      cardGroups.forEach((card, index) => {
+        card.position.y = card.userData.baseY + Math.sin(elapsed * 0.55 + index * 0.9) * 0.13;
+      });
 
-      update(center: { x: number; y: number }) {
-        if (this.isOrbiter) {
-          this.angle += this.speed;
-          this.x = center.x + Math.cos(this.angle) * this.orbitRadius;
-          this.y = center.y + Math.sin(this.angle) * this.orbitRadius;
-        }
-        this.draw();
-      }
-    }
-
-    const initParticles = () => {
-      particles = [];
-      // Subtle core (radius 5 instead of 20)
-      particles.push(
-        new Particle(centerPoint.x, centerPoint.y, 5, 'rgba(255, 255, 255, 0.95)')
-      );
-      // Fewer orbiters (25 instead of 50) for a cleaner backdrop
-      for (let i = 0; i < 25; i++) {
-        particles.push(
-          new Particle(
-            0,
-            0,
-            Math.random() * 1.2 + 0.6, // Smaller nodes
-            `hsl(${Math.random() * 50 + 195}, 80%, 70%)`,
-            true
-          )
-        );
-      }
-    };
-    initParticles();
-
-    // ----------------------------------------------------
-    // Shared Animation Loop
-    // ----------------------------------------------------
-    let frameId: number;
-    const animate = () => {
-      frameId = requestAnimationFrame(animate);
-
-      // Render Three.js WebGL Shader Background
-      material.uniforms.iTime.value += 0.008; // Slightly slower shader animation for relaxed feel
       renderer.render(scene, camera);
-
-      // Clear 2D Canvas completely (transparent) to avoid overlay darkening
-      if (ctx && canvas) {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        centerPoint.targetX = mouse.x;
-        centerPoint.targetY = mouse.y;
-        centerPoint.x += (centerPoint.targetX - centerPoint.x) * 0.05;
-        centerPoint.y += (centerPoint.targetY - centerPoint.y) * 0.05;
-
-        // Draw central core
-        particles[0].x = centerPoint.x;
-        particles[0].y = centerPoint.y;
-        particles[0].draw();
-
-        // Update & draw orbiters
-        for (let i = 1; i < particles.length; i++) {
-          particles[i].update(centerPoint);
-        }
-      }
+      frameId = window.requestAnimationFrame(animate);
     };
-    animate();
+    frameId = window.requestAnimationFrame(animate);
 
     return () => {
-      cancelAnimationFrame(frameId);
-      window.removeEventListener('resize', resizeHandler);
-      window.removeEventListener('mousemove', handleMouseMove);
-
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener('resize', resize);
+      textures.forEach((texture) => texture.dispose());
+      geometries.forEach((geometry) => geometry.dispose());
+      materials.forEach((material) => material.dispose());
+      renderer.dispose();
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }
-      geometry.dispose();
-      material.dispose();
-      renderer.dispose();
     };
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 w-full h-full z-0 pointer-events-none">
-      {/* Layer 1: Three.js Shader */}
-      <div ref={containerRef} className="absolute inset-0 w-full h-full" />
-      {/* Layer 2: Subtle Celestial Orb */}
-      <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
+    <div
+      className="fixed inset-0 z-0 overflow-hidden pointer-events-none"
+      aria-hidden="true"
+    >
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,#172554_0%,#07111f_42%,#020617_78%)]" />
+      <div ref={containerRef} className="absolute inset-0" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_12%,rgba(2,6,23,0.28)_58%,rgba(2,6,23,0.88)_100%)]" />
+      <div className="absolute inset-0 bg-black/20" />
     </div>
   );
 };

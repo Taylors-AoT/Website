@@ -4,9 +4,8 @@ export const styles = {
     // Hero Section: Relative for positioning overlay and content
     heroSection: "relative min-h-screen flex flex-col items-center justify-center px-4 pt-20 pb-10 overflow-hidden",
 
-    // New Background Elements
-    heroBackground: "absolute inset-0 w-full h-full object-cover",
-    heroOverlay: "absolute inset-0 bg-gray-1000/60 backdrop-blur-[2px]",
+    // Readability veil over the site-wide 3D scene
+    heroOverlay: "absolute inset-0 bg-gradient-to-b from-slate-950/45 via-slate-950/10 to-slate-950/70",
 
     // Ensure content sits above overlay
     contentWrapper: "relative z-10 text-center max-w-4xl mx-auto animate-fade-in-up",
