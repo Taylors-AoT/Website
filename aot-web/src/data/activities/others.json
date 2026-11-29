@@ -1,4 +1,11 @@
 [
+  {
+    "id": "2026-new-agents",
+    "title": "Welcoming Party",
+    "year": "2026",
+    "image": "/events/WelcomingParty.jpg",
+    "description": "A welcoming party for new Agents of Tech members with ice-breakers, five tech-inspired game stations, friendly competition, and a digital photobooth."
+  },
   { 
     "id": "1", 
     "title": "Welcoming party", 

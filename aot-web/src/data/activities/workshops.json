@@ -1,4 +1,11 @@
 [
+  {
+    "id": "2026-ines-adnani",
+    "title": "Industry Speaker Session: Inès Adnani",
+    "year": "2026",
+    "image": "/events/Ines.jpg",
+    "description": "An industry visit and workshop led by Applied AI engineer Inès Adnani, covering AI engineering, LLMs, agentic systems, and the Opus AI application. The workshop continued on 9 July 2026."
+  },
   { 
     "id": "1", 
     "title": "Hackathon Crash Course", 

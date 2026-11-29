@@ -1,4 +1,32 @@
 [
+  {
+    "id": "2026-hackerrank",
+    "title": "HackerRank 2026",
+    "year": "2026",
+    "image": "/events/HackerRank.jpg",
+    "description": "A team-based programming competition featuring HackerRank- and LeetCode-style challenges. Open to all students, with an RM450 prize pool and an RM20 per-team entry fee."
+  },
+  {
+    "id": "2026-ctf",
+    "title": "Capture The Flag (CTF): For Beginners",
+    "year": "2026",
+    "image": "/events/CTF.jpg",
+    "description": "A beginner-friendly cybersecurity competition organised by Agents of Tech and Sunway University Cybersecurity Club. It included an RM300 prize pool, certificates, and a RM5 participation fee."
+  },
+  {
+    "id": "2026-agents-of-clash",
+    "title": "Agents of Clash",
+    "year": "2026",
+    "image": "/events/AgentsOfClash.jpg",
+    "description": "A Clash Royale esports tournament open to Taylorians and non-Taylorians with individual and group entry options."
+  },
+  {
+    "id": "2026-treasure-not-found",
+    "title": "404: Treasure Not Found?",
+    "year": "2026",
+    "image": "/events/404,TreasureNotFound.jpg",
+    "description": "A competition and social game combining an escape room and treasure hunt. Participants were grouped randomly to solve clues and race against the clock."
+  },
   { 
     "id": "1", 
     "title": "Tetris Tournament", 
