@@ -1,10 +1,11 @@
 [
-  {
+    {
     "id": "sig-1",
     "title": "ImagineHack 2026",
     "date": "2026-06-19",
     "location": "LT20, Block E Level 2",
     "description": "Our annual flagship hackathon.",
+    "registrationUrl": "https://example.com/register",
     "isSignature": true
   },
   {

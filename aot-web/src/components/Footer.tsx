@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import {Github, Twitter, Linkedin, Instagram, FacebookIcon, Facebook} from 'lucide-react';
+import { Github, Linkedin, Instagram, Facebook } from 'lucide-react';
 import Logo from './Logo';
 
 const Footer: React.FC = () => {

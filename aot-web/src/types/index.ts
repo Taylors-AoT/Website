@@ -26,6 +26,7 @@ export interface EventItem {
   date: string;
   description: string;
   location: string;
+  registrationUrl?: string;
   isSignature?: boolean;
 }
 
