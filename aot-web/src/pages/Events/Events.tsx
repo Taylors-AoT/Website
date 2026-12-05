@@ -63,16 +63,16 @@ const Events: React.FC = () => {
               </button>
             )}
 
-            {event.registrationUrl && (
-            <a
+            {!isPastEvent(event.date) && event.registrationUrl && (
+              <a
                 href={event.registrationUrl}
                 target="_blank"
                 rel="noreferrer"
                 className={styles.detailsButton}
-            >
+              >
                 Register
                 <ArrowRight className="w-4 h-4" />
-            </a>
+              </a>
             )}
           </div>
         </div>
@@ -142,7 +142,7 @@ const Events: React.FC = () => {
                 {selectedEvent.description}
               </p>
 
-              {selectedEvent.registrationUrl && (
+              {!isPastEvent(selectedEvent.date) && selectedEvent.registrationUrl && (
                 <a
                   href={selectedEvent.registrationUrl}
                   target="_blank"
