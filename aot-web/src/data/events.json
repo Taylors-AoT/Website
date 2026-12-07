@@ -1,8 +1,8 @@
 [
   {
     "id": "sig-1",
-    "title": "ImagineHack 2026",
-    "date": "2026-06-19",
+    "title": "ImagineHack 20265",
+    "date": "2027-06-19",
     "location": "LT20, Block E Level 2",
     "description": "Our annual flagship hackathon.",
     "isSignature": true
@@ -12,20 +12,23 @@
     "title": "AWS Cendikiawan",
     "date": "2026-06-26",
     "location": "LT21/22",
-    "description": "Opening Ceremony of the AWS Cendikiawan Initiative."
+    "description": "Opening Ceremony of the AWS Cendikiawan Initiative.",
+    "isSignature": false
   },
   {
     "id": "3",
     "title": "Opus AI Workshop",
     "date": "2026-07-04",
     "location": "TBC",
-    "description": "A workshop led by representatives from Opus about agentic workflow."
+    "description": "A workshop led by representatives from Opus about agentic workflow.",
+    "isSignature": false
   },
   {
     "id": "4",
     "title": "Opus AI Industry Visit",
     "date": "2026-07-08",
     "location": "Opus KL",
-    "description": "Industry site visit to Opus AI."
+    "description": "Industry site visit to Opus AI.",
+    "isSignature": false
   }
 ]
