@@ -6,7 +6,7 @@ content:
   - name: events
     label: Upcoming and past events
     type: file
-    path: aot-web/src/data/...
+    path: aot-web/src/data/events.json
     list: true
     fields:
       - name: id
