@@ -1,6 +1,6 @@
 media:
-  input: public/events
-  output: /events
+  input: aot-web/public
+  output: /
 
 content:
   - name: events
