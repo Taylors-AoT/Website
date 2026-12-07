@@ -1,12 +1,12 @@
 media:
-  input: aot-web/public/events
-  output: /events
+  input: aot-web/public
+  output: /
 
 content:
   - name: events
     label: Upcoming and past events
     type: file
-    path: aot-web/src/data/events.json
+    path: aot-web/src/data/...
     list: true
     fields:
       - name: id
