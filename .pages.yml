@@ -24,8 +24,13 @@ content:
       - name: description
         type: text
         required: true
+      - name: image
+        type: image
       - name: registrationUrl
         type: string
+        pattern:
+          regex: '^(https://.+)?$'
+          message: Registration links must start with https://
       - name: isSignature
         type: boolean
 
@@ -132,5 +137,7 @@ content:
         required: true
 
 settings:
+  commit:
+    identity: user
   content:
     merge: true
