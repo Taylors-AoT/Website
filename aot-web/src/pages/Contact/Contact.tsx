@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Send } from 'lucide-react';
 import { styles } from './ContactStyles';
 import contactDetails from '../../data/contact.json';
-import { validateEmail } from '../../utils/validators';
 import { getIcon } from '../../utils/icons';
 
 type FormState = {
@@ -21,40 +20,16 @@ const initialForm: FormState = {
 
 const Contact: React.FC = () => {
   const [form, setForm] = useState<FormState>(initialForm);
-  const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
-  const [errorMessage, setErrorMessage] = useState('');
 
-  const updateField = (
-    field: keyof FormState,
-    value: string,
-  ) => {
+  const updateField = (field: keyof FormState, value: string) => {
     setForm((current) => ({
       ...current,
       [field]: value,
     }));
-
-    setStatus('idle');
-    setErrorMessage('');
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-
-    if (!form.name || !form.email || !form.subject || !form.message) {
-      setStatus('error');
-      setErrorMessage('Please complete every field.');
-      return;
-    }
-
-    if (!validateEmail(form.email)) {
-      setStatus('error');
-      setErrorMessage('Please enter a valid email address.');
-      return;
-    }
-
-    // Prototype only: Formspree will be connected later.
-    setStatus('success');
-    setForm(initialForm);
   };
 
   return (
@@ -73,7 +48,10 @@ const Contact: React.FC = () => {
             const Icon = getIcon(item.iconId);
 
             return (
-              <div key={`${item.label}-${index}`} className={styles.contactItem}>
+              <div
+                key={`${item.label}-${index}`}
+                className={styles.contactItem}
+              >
                 <div className={styles.contactIconBox}>
                   <Icon className="h-6 w-6" />
                 </div>
@@ -91,7 +69,7 @@ const Contact: React.FC = () => {
       <div className={styles.formSection}>
         <h2 className={styles.formTitle}>Send a Message</h2>
 
-        <form onSubmit={handleSubmit} noValidate>
+        <form onSubmit={handleSubmit}>
           <div className={styles.inputGroup}>
             <label htmlFor="name" className={styles.inputLabel}>
               Name
@@ -147,22 +125,18 @@ const Contact: React.FC = () => {
             />
           </div>
 
-          <button type="submit" className={styles.submitBtn}>
+          <button
+            type="submit"
+            disabled
+            className={`${styles.submitBtn} cursor-not-allowed opacity-50`}
+          >
             <Send className="mr-2 inline h-4 w-4" />
-            Send Message
+            Form temporarily unavailable
           </button>
 
-          {status === 'error' && (
-            <div className={styles.errorMsg} role="alert">
-              {errorMessage}
-            </div>
-          )}
-
-          {status === 'success' && (
-            <div className={styles.successMsg} role="status">
-              Your message is ready to be connected to Formspree.
-            </div>
-          )}
+          <p className="mt-4 text-center text-sm text-gray-400">
+            Message delivery will be enabled soon.
+          </p>
         </form>
       </div>
     </div>
