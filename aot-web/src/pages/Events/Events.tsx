@@ -12,11 +12,22 @@ const isPastEvent = (date: string) => {
   return eventDate < new Date();
 };
 
+const sortSoonestFirst = (a: EventItem, b: EventItem) =>
+  new Date(a.date).getTime() - new Date(b.date).getTime();
+
+const sortNewestFirst = (a: EventItem, b: EventItem) =>
+  new Date(b.date).getTime() - new Date(a.date).getTime();
+
 const Events: React.FC = () => {
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
 
-  const upcomingEvents = eventsList.filter((event) => !isPastEvent(event.date));
-  const pastEvents = eventsList.filter((event) => isPastEvent(event.date));
+  const upcomingEvents = eventsList
+    .filter((event) => !isPastEvent(event.date))
+    .sort(sortSoonestFirst);
+
+  const pastEvents = eventsList
+    .filter((event) => isPastEvent(event.date))
+    .sort(sortNewestFirst);
 
   const renderEvent = (event: EventItem) => {
     const { day, month } = formatDate(event.date);
