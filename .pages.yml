@@ -26,6 +26,8 @@ content:
         required: true
       - name: image
         type: image
+      - name: showDetails
+        type: boolean
       - name: registrationUrl
         type: string
         pattern:

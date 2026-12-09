@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { MapPin, Calendar, ArrowRight, X, Sparkles } from 'lucide-react';
 import { styles } from './EventsStyles';
 import rawEvents from '../../data/events.json';
@@ -20,6 +20,17 @@ const sortNewestFirst = (a: EventItem, b: EventItem) =>
 
 const Events: React.FC = () => {
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
+
+  useEffect(() => {
+    if (!selectedEvent) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [selectedEvent]);
 
   const upcomingEvents = eventsList
     .filter((event) => !isPastEvent(event.date))
@@ -64,7 +75,7 @@ const Events: React.FC = () => {
           <p className={styles.eventDesc}>{event.description}</p>
 
           <div className="flex flex-wrap gap-3 mt-4">
-            {event.isSignature && (
+            {(event.isSignature || event.showDetails) && (
               <button
                 onClick={() => setSelectedEvent(event)}
                 className={styles.detailsButton}
@@ -136,6 +147,14 @@ const Events: React.FC = () => {
 
             <h2 className={styles.sigTitle}>{selectedEvent.title}</h2>
 
+            {selectedEvent.image && (
+              <img
+                src={selectedEvent.image}
+                alt={`${selectedEvent.title} poster`}
+                className="mb-6 max-h-96 w-full rounded-xl object-cover"
+              />
+            )}
+
             <div className="space-y-4">
               <div className="flex justify-between border-b border-gray-700 pb-2 text-gray-300">
                 <span>
@@ -158,7 +177,7 @@ const Events: React.FC = () => {
                   href={selectedEvent.registrationUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="block w-full rounded-lg bg-gradient-to-r from-cyan-600 to-blue-600 py-3 text-center font-bold text-white transition-all hover:shadow-lg"
+                  className="block w-full rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 py-3 text-center font-bold text-white shadow-[0_8px_24px_rgba(14,165,233,0.2)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(14,165,233,0.35)]"
                 >
                   Register Now
                 </a>

@@ -5,6 +5,8 @@
     "date": "2026-11-28",
     "location": "C9.02 - C9.06, Taylor's University",
     "description": "A team-based programming competition featuring HackerRank- and LeetCode-style challenges. Open to all students, with an RM450 prize pool and an RM20 per-team entry fee.",
+    "image": "/events/HackerRank.jpg",
+    "showDetails": true,
     "isSignature": false
   },
   {
@@ -13,6 +15,8 @@
     "date": "2026-10-24",
     "location": "C9.02, Taylor's University",
     "description": "A beginner-friendly cybersecurity competition organised by Agents of Tech and Sunway University Cybersecurity Club. It included an RM300 prize pool, certificates, and a RM5 participation fee.",
+    "image": "/events/CTF.jpg",
+    "showDetails": true,
     "isSignature": false
   },
   {
@@ -21,6 +25,8 @@
     "date": "2026-10-14",
     "location": "LT23 & LT24, Taylor's University",
     "description": "A welcoming party for new Agents of Tech members with ice-breakers, five tech-inspired game stations, friendly competition, and a digital photobooth.",
+    "image": "/events/WelcomingParty.jpg",
+    "showDetails": true,
     "isSignature": false
   },
   {
@@ -29,14 +35,18 @@
     "date": "2026-08-21",
     "location": "LT06, Taylor's University",
     "description": "A Clash Royale esports tournament open to Taylorians and non-Taylorians with individual and group entry options.",
+    "image": "/events/AgentsOfClash.jpg",
+    "showDetails": true,
     "isSignature": false
   },
   {
-    "id": "event-2026-treasurer",
+    "id": "event-2026-treasure",
     "title": "404: Treasure Not Found?",
     "date": "2026-08-14",
     "location": "LT27, Taylor's University",
     "description": "A competition and social game combining an escape room and treasure hunt. Participants were grouped randomly to solve clues and race against the clock.",
+    "image": "/events/404-TreasureNotFound.jpg",
+    "showDetails": true,
     "isSignature": false
   },
   {
@@ -53,6 +63,7 @@
     "date": "2026-06-19",
     "location": "LT20, Block E Level 2",
     "description": "Our annual flagship hackathon.",
+    "showDetails": true,
     "isSignature": true
   },
   {
