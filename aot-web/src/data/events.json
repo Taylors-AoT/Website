@@ -93,5 +93,15 @@
     "description": "Industry site visit to Opus AI.",
     "showDetails": false,
     "isSignature": false
+  },
+  {
+    "id": "event-2026-test",
+    "title": "test",
+    "date": "2026-12-25",
+    "location": "test",
+    "description": "test",
+    "showDetails": false,
+    "registrationUrl": "https://test",
+    "isSignature": false
   }
 ]
