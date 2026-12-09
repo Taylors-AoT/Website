@@ -1,7 +1,7 @@
 [
   {
     "id": "event-2026-hackerrank",
-    "title": "HackerRank 2026",
+    "title": "HackerRank 20262233",
     "date": "2026-11-28",
     "location": "C9.02 - C9.06, Taylor's University",
     "description": "A team-based programming competition featuring HackerRank- and LeetCode-style challenges. Open to all students, with an RM450 prize pool and an RM20 per-team entry fee.",
@@ -55,6 +55,7 @@
     "date": "2026-07-07",
     "location": "LT23, Taylor's University",
     "description": "An industry visit and workshop led by Applied AI engineer Inès Adnani, covering AI engineering, LLMs, agentic systems, and the Opus AI application. The workshop continued on 9 July 2026.",
+    "showDetails": false,
     "isSignature": false
   },
   {
@@ -72,6 +73,7 @@
     "date": "2026-06-26",
     "location": "LT21/22",
     "description": "Opening Ceremony of the AWS Cendikiawan Initiative.",
+    "showDetails": false,
     "isSignature": false
   },
   {
@@ -80,6 +82,7 @@
     "date": "2026-07-04",
     "location": "TBC",
     "description": "A workshop led by representatives from Opus about agentic workflow.",
+    "showDetails": false,
     "isSignature": false
   },
   {
@@ -88,6 +91,7 @@
     "date": "2026-07-08",
     "location": "Opus KL",
     "description": "Industry site visit to Opus AI.",
+    "showDetails": false,
     "isSignature": false
   }
 ]
