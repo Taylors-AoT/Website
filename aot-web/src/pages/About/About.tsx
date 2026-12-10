@@ -27,7 +27,7 @@ const About: React.FC = () => {
       <div className={styles.section}>
         <div className={styles.cardGrid}>
           {aboutData.features.map((feature, idx) => {
-            const Icon = getIcon(feature.iconId as any);
+            const Icon = getIcon(feature.iconId);
             return (
               <div
                 key={feature.title + idx}
@@ -48,7 +48,7 @@ const About: React.FC = () => {
       <div className={styles.section}>
         <div className={styles.navGrid}>
           {aboutData.navCards.map((card) => {
-            const Icon = getIcon(card.iconId as any);
+            const Icon = getIcon(card.iconId);
             const isAwards = card.id === "awards";
             const colorClass = isAwards
               ? "text-amber-500 group-hover:bg-amber-500/20"
@@ -86,7 +86,7 @@ const About: React.FC = () => {
 
         <div className={styles.teamHubGrid}>
           {aboutData.teamHub.map((item) => {
-            const Icon = getIcon(item.iconId as any);
+            const Icon = getIcon(item.iconId);
             return (
               <Link key={item.id} to={item.to} className={styles.teamHubCard}>
                 <div className={styles.teamHubIconWrapper}>

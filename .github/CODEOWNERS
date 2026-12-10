@@ -1,0 +1,6 @@
+# Content files require Tech Lead review.
+/aot-web/src/data/ @Xterna1y
+/aot-web/public/events/ @Xterna1y
+
+# All website code and configuration require Tech Lead review.
+* @Xterna1y

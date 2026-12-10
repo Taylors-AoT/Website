@@ -1,10 +1,70 @@
 [
   {
+    "id": "event-2026-hackerrank",
+    "title": "HackerRank 2026",
+    "date": "2026-11-28",
+    "location": "C9.02 - C9.06, Taylor's University",
+    "description": "A team-based programming competition featuring HackerRank- and LeetCode-style challenges. Open to all students, with an RM450 prize pool and an RM20 per-team entry fee.",
+    "image": "/optimized/events/HackerRank.webp",
+    "showDetails": true,
+    "isSignature": false
+  },
+  {
+    "id": "event-2026-ctf",
+    "title": "Capture The Flag (CTF): For Beginners",
+    "date": "2026-10-24",
+    "location": "C9.02, Taylor's University",
+    "description": "A beginner-friendly cybersecurity competition organised by Agents of Tech and Sunway University Cybersecurity Club. It included an RM300 prize pool, certificates, and a RM5 participation fee.",
+    "image": "/optimized/events/CTF.webp",
+    "showDetails": true,
+    "isSignature": false
+  },
+  {
+    "id": "event-2026-welcoming",
+    "title": "New Agents, Reporting For Duty",
+    "date": "2026-10-14",
+    "location": "LT23 & LT24, Taylor's University",
+    "description": "A welcoming party for new Agents of Tech members with ice-breakers, five tech-inspired game stations, friendly competition, and a digital photobooth.",
+    "image": "/optimized/events/WelcomingParty.webp",
+    "showDetails": true,
+    "isSignature": false
+  },
+  {
+    "id": "event-2026-clash",
+    "title": "Agents of Clash",
+    "date": "2026-08-21",
+    "location": "LT06, Taylor's University",
+    "description": "A Clash Royale esports tournament open to Taylorians and non-Taylorians with individual and group entry options.",
+    "image": "/optimized/events/AgentsOfClash.webp",
+    "showDetails": true,
+    "isSignature": false
+  },
+  {
+    "id": "event-2026-treasure",
+    "title": "404: Treasure Not Found?",
+    "date": "2026-08-14",
+    "location": "LT27, Taylor's University",
+    "description": "A competition and social game combining an escape room and treasure hunt. Participants were grouped randomly to solve clues and race against the clock.",
+    "image": "/optimized/events/404-TreasureNotFound.webp",
+    "showDetails": true,
+    "isSignature": false
+  },
+  {
+    "id": "event-2026-ines",
+    "title": "Industry Speaker Session: Inès Adnani",
+    "date": "2026-07-07",
+    "location": "LT23, Taylor's University",
+    "description": "An industry visit and workshop led by Applied AI engineer Inès Adnani, covering AI engineering, LLMs, agentic systems, and the Opus AI application. The workshop continued on 9 July 2026.",
+    "showDetails": false,
+    "isSignature": false
+  },
+  {
     "id": "sig-1",
     "title": "ImagineHack 2026",
     "date": "2026-06-19",
     "location": "LT20, Block E Level 2",
     "description": "Our annual flagship hackathon.",
+    "showDetails": true,
     "isSignature": true
   },
   {
@@ -12,20 +72,26 @@
     "title": "AWS Cendikiawan",
     "date": "2026-06-26",
     "location": "LT21/22",
-    "description": "Opening Ceremony of the AWS Cendikiawan Initiative."
+    "description": "Opening Ceremony of the AWS Cendikiawan Initiative.",
+    "showDetails": false,
+    "isSignature": false
   },
   {
     "id": "3",
     "title": "Opus AI Workshop",
     "date": "2026-07-04",
     "location": "TBC",
-    "description": "A workshop led by representatives from Opus about agentic workflow."
+    "description": "A workshop led by representatives from Opus about agentic workflow.",
+    "showDetails": false,
+    "isSignature": false
   },
   {
     "id": "4",
     "title": "Opus AI Industry Visit",
     "date": "2026-07-08",
     "location": "Opus KL",
-    "description": "Industry site visit to Opus AI."
+    "description": "Industry site visit to Opus AI.",
+    "showDetails": false,
+    "isSignature": false
   }
 ]

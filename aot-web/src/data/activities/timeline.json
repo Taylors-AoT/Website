@@ -1,6 +1,42 @@
 [
   {
     "year": "2026",
+    "title": "HackerRank 2026",
+    "description": "A team-based programming competition featuring HackerRank- and LeetCode-style challenges, open to all students with an RM450 prize pool.",
+    "image": "/events/HackerRank.jpg"
+  },
+  {
+    "year": "2026",
+    "title": "Capture The Flag (CTF): For Beginners",
+    "description": "A beginner-friendly cybersecurity competition organised by Taylor's Agents of Tech and Sunway University Cybersecurity Club.",
+    "image": "/events/CTF.jpg"
+  },
+  {
+    "year": "2026",
+    "title": "New Agents, Reporting For Duty",
+    "description": "A welcoming party for new Agents of Tech members featuring ice-breakers, game stations, friendly competition, and a digital photobooth.",
+    "image": "/events/WelcomingParty.jpg"
+  },
+  {
+    "year": "2026",
+    "title": "Agents of Clash",
+    "description": "A Clash Royale esports tournament open to Taylorians and non-Taylorians with individual and group entry options.",
+    "image": "/events/AgentsOfClash.jpg"
+  },
+  {
+    "year": "2026",
+    "title": "404: Treasure Not Found?",
+    "description": "A competition and social game combining an escape room and treasure hunt, where participants solved clues and raced against the clock.",
+    "image": "/events/404-TreasureNotFound.jpg"
+  },
+  {
+    "year": "2026",
+    "title": "Industry Speaker Session: Inès Adnani",
+    "description": "An industry visit and workshop covering AI engineering, LLMs, agentic systems, and the Opus AI application.",
+    "image": "/events/Ines.jpg"
+  },
+  {
+    "year": "2026",
     "title": "Prehack Roadmap",
     "description": "A series of workshops designed to equip beginners with the basic skills needed to stand a fighting chance in their first hackathon",
     "image": "/logos/Prehack Roadmap/Prehack Roadmap 2026.png"

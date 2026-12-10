@@ -1,0 +1,145 @@
+media:
+  input: aot-web/public
+  output: /
+
+content:
+  - name: events
+    label: Upcoming and past events
+    type: file
+    path: aot-web/src/data/events.json
+    list: true
+    fields:
+      - name: id
+        type: string
+        required: true
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+        required: true
+      - name: location
+        type: string
+        required: true
+      - name: description
+        type: text
+        required: true
+      - name: image
+        type: image
+      - name: showDetails
+        type: boolean
+      - name: registrationUrl
+        type: string
+        pattern:
+          regex: '^(https://.+)?$'
+          message: Registration links must start with https://
+      - name: isSignature
+        type: boolean
+
+  - name: competitions
+    label: Competitions
+    type: file
+    path: aot-web/src/data/activities/competitions.json
+    list: true
+    fields:
+      - name: id
+        type: string
+        required: true
+      - name: title
+        type: string
+        required: true
+      - name: year
+        type: string
+        required: true
+      - name: image
+        type: image
+      - name: description
+        type: text
+        required: true
+
+  - name: workshops
+    label: Workshops
+    type: file
+    path: aot-web/src/data/activities/workshops.json
+    list: true
+    fields:
+      - name: id
+        type: string
+        required: true
+      - name: title
+        type: string
+        required: true
+      - name: year
+        type: string
+        required: true
+      - name: image
+        type: image
+      - name: description
+        type: text
+        required: true
+
+  - name: collaborations
+    label: Collaboration events
+    type: file
+    path: aot-web/src/data/activities/collaborationEvents.json
+    list: true
+    fields:
+      - name: id
+        type: string
+        required: true
+      - name: title
+        type: string
+        required: true
+      - name: year
+        type: string
+        required: true
+      - name: image
+        type: image
+      - name: description
+        type: text
+        required: true
+
+  - name: others
+    label: Other activities
+    type: file
+    path: aot-web/src/data/activities/others.json
+    list: true
+    fields:
+      - name: id
+        type: string
+        required: true
+      - name: title
+        type: string
+        required: true
+      - name: year
+        type: string
+        required: true
+      - name: image
+        type: image
+      - name: description
+        type: text
+        required: true
+
+  - name: highlights
+    label: Past highlights
+    type: file
+    path: aot-web/src/data/activities/timeline.json
+    list: true
+    fields:
+      - name: year
+        type: string
+        required: true
+      - name: title
+        type: string
+        required: true
+      - name: image
+        type: image
+      - name: description
+        type: text
+        required: true
+
+settings:
+  commit:
+    identity: user
+  content:
+    merge: true

@@ -3,6 +3,8 @@ import { useParams, Link, Navigate } from 'react-router-dom';
 import { ArrowLeft, Sparkles, Code2, Trophy, Mic2, Handshake, MoreHorizontal } from 'lucide-react';
 import { sharedStyles } from '../../styles/shared';
 import EventShowcaseCard from '../../components/EventShowcaseCard';
+import type { LucideIcon } from 'lucide-react';
+import type { EventShowcaseItem } from '../../types';
 
 // Import all data
 import signature from '../../data/activities/signature.json';
@@ -12,7 +14,7 @@ import forums from '../../data/activities/forums.json';
 import collaborationEvents from '../../data/activities/collaborationEvents.json';
 import others from '../../data/activities/others.json';
 
-const dataMap: Record<string, any[]> = {
+const dataMap: Record<string, EventShowcaseItem[]> = {
   signature,
   workshops,
   competitions,
@@ -21,7 +23,7 @@ const dataMap: Record<string, any[]> = {
   others
 };
 
-const metaMap: Record<string, { title: string; subtitle: string; icon: any; colorClass: string; bgColorClass: string; borderColorClass: string; }> = {
+const metaMap: Record<string, { title: string; subtitle: string; icon: LucideIcon; colorClass: string; bgColorClass: string; borderColorClass: string; }> = {
   signature: {
     title: "Signature Events",
     subtitle: "The defining moments of our club's calendar.",

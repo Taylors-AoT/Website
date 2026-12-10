@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import {Github, Twitter, Linkedin, Instagram, FacebookIcon, Facebook} from 'lucide-react';
+import { Github, Linkedin, Instagram, Facebook } from 'lucide-react';
 import Logo from './Logo';
 
 const Footer: React.FC = () => {
@@ -60,7 +60,7 @@ const Footer: React.FC = () => {
 
         </div>
         <div className="border-t border-gray-800 pt-8 text-center">
-           <p className="text-gray-500 text-sm">© 2024 Agents of Tech. All rights reserved.</p>
+           <p className="text-gray-500 text-sm">© 2026 Agents of Tech. All rights reserved.</p>
         </div>
       </div>
     </footer>

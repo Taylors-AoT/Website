@@ -1,98 +1,142 @@
 import React, { useState } from 'react';
+import { Send } from 'lucide-react';
 import { styles } from './ContactStyles';
 import contactDetails from '../../data/contact.json';
-import { validateEmail } from '../../utils/validators';
 import { getIcon } from '../../utils/icons';
-import { Send } from 'lucide-react';
+
+type FormState = {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+};
+
+const initialForm: FormState = {
+  name: '',
+  email: '',
+  subject: '',
+  message: '',
+};
 
 const Contact: React.FC = () => {
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [form, setForm] = useState<FormState>(initialForm);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.name || !form.email || !form.message) return;
-    if (!validateEmail(form.email)) {
-        alert("Please enter a valid email");
-        return;
-    }
-    
-    // Simulate API call
-    setStatus('idle');
-    setTimeout(() => setStatus('success'), 1000);
+  const updateField = (field: keyof FormState, value: string) => {
+    setForm((current) => ({
+      ...current,
+      [field]: value,
+    }));
+  };
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
   };
 
   return (
     <div className={styles.container}>
       <div className={styles.infoSection}>
         <div>
-            <h1 className={styles.title}>Get in Touch</h1>
-            <p className={styles.infoText}>
-                Have a question, an idea for a collaboration, or just want to say hi? 
-                Feel free to drop us a message.
-            </p>
+          <h1 className={styles.title}>Get in Touch</h1>
+          <p className={styles.infoText}>
+            Have a question, an idea for a collaboration, or just want to say
+            hi? Feel free to drop us a message.
+          </p>
         </div>
-        
+
         <div className="space-y-6">
-            {contactDetails.map((item, idx) => {
-                const Icon = getIcon(item.iconId);
-                return (
-                    <div key={idx} className={styles.contactItem}>
-                        <div className={styles.contactIconBox}>
-                            <Icon className="w-6 h-6" />
-                        </div>
-                        <div>
-                            <span className={styles.label}>{item.label}</span>
-                            <p className={styles.value}>{item.value}</p>
-                        </div>
-                    </div>
-                );
-            })}
+          {contactDetails.map((item, index) => {
+            const Icon = getIcon(item.iconId);
+
+            return (
+              <div
+                key={`${item.label}-${index}`}
+                className={styles.contactItem}
+              >
+                <div className={styles.contactIconBox}>
+                  <Icon className="h-6 w-6" />
+                </div>
+
+                <div>
+                  <span className={styles.label}>{item.label}</span>
+                  <p className={styles.value}>{item.value}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 
       <div className={styles.formSection}>
         <h2 className={styles.formTitle}>Send a Message</h2>
-        <form onSubmit={handleSubmit}>
-            <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Name</label>
-                <input 
-                    type="text" 
-                    className={styles.input} 
-                    value={form.name}
-                    onChange={(e) => setForm({...form, name: e.target.value})}
-                    placeholder="Your name"
-                />
-            </div>
-            <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Email</label>
-                <input 
-                    type="email" 
-                    className={styles.input}
-                    value={form.email}
-                    onChange={(e) => setForm({...form, email: e.target.value})}
-                    placeholder="your@email.com" 
-                />
-            </div>
-            <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Message</label>
-                <textarea 
-                    className={styles.textarea}
-                    value={form.message}
-                    onChange={(e) => setForm({...form, message: e.target.value})}
-                    placeholder="How can we help?"
-                ></textarea>
-            </div>
-            
-            <button type="submit" className={styles.submitBtn}>
-                <Send className="w-4 h-4 inline mr-2" /> Send Message
-            </button>
 
-            {status === 'success' && (
-                <div className={styles.successMsg}>
-                    Message sent successfully! We'll get back to you soon.
-                </div>
-            )}
+        <form onSubmit={handleSubmit}>
+          <div className={styles.inputGroup}>
+            <label htmlFor="name" className={styles.inputLabel}>
+              Name
+            </label>
+            <input
+              id="name"
+              type="text"
+              className={styles.input}
+              value={form.name}
+              onChange={(event) => updateField('name', event.target.value)}
+              placeholder="Your name"
+            />
+          </div>
+
+          <div className={styles.inputGroup}>
+            <label htmlFor="email" className={styles.inputLabel}>
+              Email
+            </label>
+            <input
+              id="email"
+              type="email"
+              className={styles.input}
+              value={form.email}
+              onChange={(event) => updateField('email', event.target.value)}
+              placeholder="your@email.com"
+            />
+          </div>
+
+          <div className={styles.inputGroup}>
+            <label htmlFor="subject" className={styles.inputLabel}>
+              Subject
+            </label>
+            <input
+              id="subject"
+              type="text"
+              className={styles.input}
+              value={form.subject}
+              onChange={(event) => updateField('subject', event.target.value)}
+              placeholder="What would you like to ask?"
+            />
+          </div>
+
+          <div className={styles.inputGroup}>
+            <label htmlFor="message" className={styles.inputLabel}>
+              Message
+            </label>
+            <textarea
+              id="message"
+              className={styles.textarea}
+              value={form.message}
+              onChange={(event) => updateField('message', event.target.value)}
+              placeholder="How can we help?"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled
+            className={`${styles.submitBtn} cursor-not-allowed opacity-50`}
+          >
+            <Send className="mr-2 inline h-4 w-4" />
+            Form temporarily unavailable
+          </button>
+
+          <p className="mt-4 text-center text-sm text-gray-400">
+            Message delivery will be enabled soon.
+          </p>
         </form>
       </div>
     </div>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles, ArrowRight, Code2, Users, Trophy, Handshake, MoreHorizontal, Mic2 } from 'lucide-react';
+import { Sparkles, ArrowRight, Code2, Trophy, Handshake, MoreHorizontal, Mic2 } from 'lucide-react';
 import { styles } from './ActivitiesStyles';
 import ActivityTimeline from './ActivityTimeline';
 

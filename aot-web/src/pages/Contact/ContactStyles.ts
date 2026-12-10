@@ -17,5 +17,6 @@ export const styles = {
     input: "w-full bg-gray-800/50 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all",
     textarea: "w-full bg-gray-800/50 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all h-32 resize-none",
     submitBtn: "w-full bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-bold py-3 rounded-lg hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all duration-300 disabled:opacity-50",
-    successMsg: "mt-4 p-3 bg-green-500/20 text-green-400 rounded-lg text-center border border-green-500/50"
+    successMsg: "mt-4 rounded-lg border border-green-500/50 bg-green-500/20 p-3 text-center text-green-400",
+    errorMsg:"mt-4 rounded-lg border border-red-500/50 bg-red-500/20 p-3 text-center text-red-400"
 };

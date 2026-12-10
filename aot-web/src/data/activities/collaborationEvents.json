@@ -1,4 +1,11 @@
 [
+  {
+  "id": "2026-ctf-sunway",
+  "title": "Capture The Flag (CTF): For Beginners",
+  "year": "2026",
+  "image": "/events/CTF.jpg",
+  "description": "A cybersecurity competition organised collaboratively by Taylor's Agents of Tech and Sunway University Cybersecurity Club."
+  },
   { 
     "id": "1", 
     "title": "Track Prehack: AAG x ASG", 
