@@ -4,7 +4,7 @@ import timelineData from '../../data/activities/timeline.json';
 
 const ActivityTimeline: React.FC = () => {
   return (
-    <div className={styles.container}>
+    <div id="past-highlights" className={styles.container}>
       <div className={styles.header}>
         <h2 className={styles.title}>Past Highlights</h2>
         <p className={styles.subtitle}>A look back at the milestones that shaped our community.</p>

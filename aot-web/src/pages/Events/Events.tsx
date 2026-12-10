@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { MapPin, Calendar, ArrowRight, X, Sparkles } from 'lucide-react';
+import { MapPin, Calendar, ArrowRight, X, Sparkles, CalendarClock } from 'lucide-react';
 import { styles } from './EventsStyles';
 import rawEvents from '../../data/events.json';
 import { formatDate } from '../../utils/formatters';
@@ -14,9 +14,6 @@ const isPastEvent = (date: string) => {
 
 const sortSoonestFirst = (a: EventItem, b: EventItem) =>
   new Date(a.date).getTime() - new Date(b.date).getTime();
-
-const sortNewestFirst = (a: EventItem, b: EventItem) =>
-  new Date(b.date).getTime() - new Date(a.date).getTime();
 
 const Events: React.FC = () => {
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
@@ -35,10 +32,6 @@ const Events: React.FC = () => {
   const upcomingEvents = eventsList
     .filter((event) => !isPastEvent(event.date))
     .sort(sortSoonestFirst);
-
-  const pastEvents = eventsList
-    .filter((event) => isPastEvent(event.date))
-    .sort(sortNewestFirst);
 
   const renderEvent = (event: EventItem) => {
     const { day, month } = formatDate(event.date);
@@ -115,21 +108,29 @@ const Events: React.FC = () => {
           {upcomingEvents.length > 0 ? (
             upcomingEvents.map(renderEvent)
           ) : (
-            <p className="text-gray-400">No upcoming events at the moment.</p>
-          )}
-        </div>
-      </section>
-
-      <section className="mt-16">
-        <h2 className="mb-6 text-2xl font-bold text-white">
-          Past Events
-        </h2>
-
-        <div className={styles.listContainer}>
-          {pastEvents.length > 0 ? (
-            pastEvents.map(renderEvent)
-          ) : (
-            <p className="text-gray-400">No past events yet.</p>
+            <div className="relative overflow-hidden rounded-3xl border border-cyan-400/20 bg-slate-900/55 p-8 text-center shadow-[0_20px_70px_rgba(8,47,73,0.2)] sm:p-12">
+              <div className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-cyan-400/10 blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-24 -left-16 h-48 w-48 rounded-full bg-violet-500/10 blur-3xl" />
+              <div className="relative mx-auto flex max-w-xl flex-col items-center">
+                <div className="mb-5 inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-300/30 bg-cyan-300/10 text-cyan-300 shadow-[0_0_30px_rgba(34,211,238,0.14)]">
+                  <CalendarClock className="h-8 w-8" />
+                </div>
+                <h3 className="text-2xl font-bold text-white sm:text-3xl">
+                  The next event is still loading
+                </h3>
+                <p className="mt-3 text-base leading-relaxed text-slate-300">
+                  There are no upcoming events at the moment. Check back soon
+                  for the next Agents of Tech announcement.
+                </p>
+                <a
+                  href="/activities#activities"
+                  className="mt-7 inline-flex items-center gap-2 rounded-full border border-cyan-300/40 bg-cyan-300/10 px-5 py-2.5 text-sm font-semibold text-cyan-200 transition hover:-translate-y-0.5 hover:border-cyan-200 hover:bg-cyan-300/20 hover:text-white"
+                >
+                  Explore past highlights
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
           )}
         </div>
       </section>
