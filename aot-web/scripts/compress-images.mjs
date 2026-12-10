@@ -36,7 +36,7 @@ for (const input of await files(inputRoot)) {
   );
 
   await mkdir(dirname(output), { recursive: true });
-  await sharp(input).webp({ quality: 82 }).toFile(output);
+  await sharp(input).webp({ quality: 88 }).toFile(output);
 
   console.log(`${relativePath} -> ${relative(outputRoot, output)}`);
-}
+} 
