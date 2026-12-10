@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { MapPin, Calendar, ArrowRight, X, Sparkles, CalendarClock } from 'lucide-react';
 import { styles } from './EventsStyles';
 import rawEvents from '../../data/events.json';
@@ -122,13 +123,13 @@ const Events: React.FC = () => {
                   There are no upcoming events at the moment. Check back soon
                   for the next Agents of Tech announcement.
                 </p>
-                <a
-                  href="/activities#activities"
+                <Link
+                  to="/activities#past-highlights"
                   className="mt-7 inline-flex items-center gap-2 rounded-full border border-cyan-300/40 bg-cyan-300/10 px-5 py-2.5 text-sm font-semibold text-cyan-200 transition hover:-translate-y-0.5 hover:border-cyan-200 hover:bg-cyan-300/20 hover:text-white"
                 >
                   Explore past highlights
                   <ArrowRight className="h-4 w-4" />
-                </a>
+                </Link>
               </div>
             </div>
           )}
